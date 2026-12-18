@@ -24,10 +24,10 @@
   <meta property="og:price:amount" content="499.00">
   <meta property="og:price:currency" content="INR">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Eczar (Crisp Royal Devanagari Headings) + Mukta (Clean Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -51,6 +51,7 @@
       --red-ink: #b91c1c;
       --border-light: #eadfd4;
       --shadow-card: 0 8px 28px rgba(45, 22, 10, 0.08);
+      --font-head: 'Eczar', serif;
     }
 
     * {
@@ -152,7 +153,8 @@
       flex-shrink: 0;
     }
     .brand-name {
-      font-family: 'Rozha One', serif;
+      font-family: var(--font-head);
+      font-weight: 800;
       font-size: 20px;
       color: var(--maroon);
       line-height: 1.05;
@@ -179,7 +181,7 @@
       white-space: nowrap;
     }
 
-    /* 3. Compact 16:9 Auto-Sliding Banner */
+    /* 3. Compact 16:9 Auto-Sliding Banner (Arrow Padding Fixed!) */
     .hero-banner-wrap {
       padding: 12px 0 8px;
       background: var(--bg-page);
@@ -215,15 +217,15 @@
     .banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(95deg, rgba(18, 38, 22, 0.92) 0%, rgba(18, 38, 22, 0.68) 48%, rgba(18, 38, 22, 0.12) 100%);
+      background: linear-gradient(95deg, rgba(18, 38, 22, 0.92) 0%, rgba(18, 38, 22, 0.72) 56%, rgba(18, 38, 22, 0.14) 100%);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 14px 16px;
+      padding: 14px 46px 18px 46px;
       color: #fff;
     }
     .banner-overlay.warm {
-      background: linear-gradient(95deg, rgba(58, 16, 4, 0.92) 0%, rgba(58, 16, 4, 0.68) 48%, rgba(58, 16, 4, 0.1) 100%);
+      background: linear-gradient(95deg, rgba(58, 16, 4, 0.92) 0%, rgba(58, 16, 4, 0.72) 56%, rgba(58, 16, 4, 0.14) 100%);
     }
     .banner-kicker {
       font-size: 11px;
@@ -232,17 +234,18 @@
       margin-bottom: 3px;
     }
     .banner-headline {
-      font-family: 'Rozha One', serif;
-      font-size: clamp(18px, 4.7vw, 27px);
-      line-height: 1.18;
-      max-width: 66%;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(16.5px, 4.4vw, 25px);
+      line-height: 1.2;
+      max-width: 82%;
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.48);
     }
     .banner-sub {
-      font-size: clamp(11.5px, 2.8vw, 14px);
+      font-size: clamp(11.5px, 2.7vw, 14px);
       color: #fef3c7;
-      max-width: 62%;
+      max-width: 78%;
       margin-top: 4px;
       line-height: 1.3;
       font-weight: 600;
@@ -314,10 +317,11 @@
 
     .intro-meta { padding: 6px 0 4px; }
     .intro-title {
-      font-family: 'Rozha One', serif;
-      font-size: clamp(22px, 5.2vw, 29px);
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(21px, 5vw, 28px);
       color: var(--ink-dark);
-      line-height: 1.22;
+      line-height: 1.24;
     }
     .meta-chips {
       display: flex;
@@ -400,7 +404,7 @@
     /* 4. LIVE VISIBLE BHAGYA BADHA METER */
     .meter-section {
       padding: 12px 0 26px;
-      scroll-margin-top: 60px;
+      scroll-margin-top: 64px;
     }
     .meter-card {
       background: var(--bg-page);
@@ -428,10 +432,11 @@
       margin-bottom: 4px;
     }
     .meter-live-head h1 {
-      font-family: 'Rozha One', serif;
-      font-size: clamp(24px, 5.8vw, 32px);
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(23px, 5.6vw, 31px);
       color: #ffd166;
-      line-height: 1.15;
+      line-height: 1.18;
     }
     .idle-gauge-svg {
       width: 100%;
@@ -553,32 +558,55 @@
       color: var(--green-dark);
     }
 
-    /* 3-Second Loader */
+    /* 3-Second Loader (Locked 62vh Height — ZERO Page Jump!) */
     .meter-loader {
       display: none;
+      min-height: 62vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 38px 18px;
-      background: var(--bg-cream);
+      padding: 36px 20px;
+      background: linear-gradient(180deg, #fff8f0 0%, #fff1e6 100%);
     }
     .chakra-spin {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 14px;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
       border-radius: 50%;
-      border: 4px solid #fed7aa;
+      border: 5px solid #fed7aa;
       border-top-color: var(--saffron);
+      border-right-color: var(--maroon);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 32px;
       animation: spin360 1s linear infinite;
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.18);
     }
     @keyframes spin360 { to { transform: rotate(360deg); } }
     .loader-step {
-      font-size: 17px;
-      font-weight: 800;
+      font-family: var(--font-head);
+      font-size: 19px;
+      font-weight: 700;
       color: var(--maroon);
-      min-height: 28px;
+      min-height: 32px;
+      max-width: 340px;
+    }
+    .loader-bar-wrap {
+      width: 220px;
+      height: 7px;
+      background: #f5d8bc;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #b91c1c);
+      border-radius: 99px;
+      transition: width 0.85s ease;
     }
 
     /* RESULT REPORT */
@@ -587,6 +615,11 @@
       padding: 16px 14px 20px;
       background: #ffffff;
       scroll-margin-top: 66px;
+      animation: fadeReport 0.4s ease;
+    }
+    @keyframes fadeReport {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .res-score-box {
       background: var(--bg-cream);
@@ -597,10 +630,11 @@
       margin-bottom: 14px;
     }
     .res-user-line {
-      font-size: 16.5px;
-      font-weight: 800;
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
       color: var(--ink-dark);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .res-gauge-svg {
       width: 100%;
@@ -689,7 +723,7 @@
       gap: 4px;
       margin-bottom: 10px;
     }
-    .kundli-head h3 { font-size: 17px; color: var(--ink-dark); }
+    .kundli-head h3 { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: var(--ink-dark); }
     .kundli-sub-tag {
       font-size: 11.5px;
       font-weight: 700;
@@ -751,8 +785,8 @@
       border-radius: 50px;
       margin-bottom: 5px;
     }
-    .chaldean-badge.good { background: var(--green-soft); color: var(--green-dark); }
-    .chaldean-badge.mid { background: #fef3c7; color: #92400e; }
+    .chaldean-badge.suppressed { background: #fef3c7; color: #92400e; }
+    .chaldean-badge.drag { background: #ffedd5; color: #c2410c; }
     .chaldean-badge.clash { background: var(--red-soft); color: var(--red-ink); }
     .missing-list-line {
       margin-top: 10px;
@@ -797,7 +831,7 @@
       margin-bottom: 6px;
     }
     .step1-card .step-badge { background: #dcfce7; color: var(--green-dark); }
-    .step1-card h3 { font-size: 17px; color: var(--ink-dark); margin-bottom: 8px; }
+    .step1-card h3 { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: var(--ink-dark); margin-bottom: 8px; }
     .upay-list {
       list-style: none;
       display: flex;
@@ -840,7 +874,7 @@
       color: #fff;
       margin-bottom: 14px;
     }
-    .video-section-card h3 { font-size: 17.5px; color: #fde68a; line-height: 1.3; }
+    .video-section-card h3 { font-family: var(--font-head); font-weight: 700; font-size: 18.5px; color: #fde68a; line-height: 1.3; }
     .video-section-card p { font-size: 13px; color: #e7d5c8; margin: 3px 0 11px; }
     .hawan-916-box {
       position: relative;
@@ -904,7 +938,7 @@
       margin-bottom: 14px;
     }
     .step2-card .step-badge { background: #ffedd5; color: var(--maroon); }
-    .step2-card h3 { font-size: 18.5px; color: var(--ink-dark); line-height: 1.28; margin-bottom: 7px; }
+    .step2-card h3 { font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--ink-dark); line-height: 1.28; margin-bottom: 7px; }
     .cost-strip {
       background: var(--red-soft);
       border-left: 3.5px solid #dc2626;
@@ -971,7 +1005,7 @@
       padding-bottom: 6px;
       margin-bottom: 8px;
     }
-    .parchi-top strong { font-family: 'Rozha One', serif; font-size: 17.5px; color: #991b1b; }
+    .parchi-top strong { font-family: var(--font-head); font-weight: 700; font-size: 17.5px; color: #991b1b; }
     .parchi-hold { background: #991b1b; color: #fff; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 50px; }
     .parchi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; font-size: 13px; color: #361004; }
     .p-cell { background: rgba(153, 27, 27, 0.06); padding: 4px 7px; border-radius: 6px; }
@@ -1056,8 +1090,8 @@
     .band { padding: 28px 0; border-top: 1px solid var(--border-light); }
     .band.cream { background: var(--bg-cream); }
     .band-title {
-      font-family: 'Rozha One', serif; font-size: clamp(22px, 5vw, 29px);
-      color: var(--ink-dark); line-height: 1.24; margin-bottom: 6px;
+      font-family: var(--font-head); font-weight: 800; font-size: clamp(21px, 4.8vw, 28px);
+      color: var(--ink-dark); line-height: 1.26; margin-bottom: 6px;
     }
     .band-title span { color: var(--saffron-dark); }
     .awareness-line {
@@ -1147,7 +1181,7 @@
       overflow: hidden; max-height: 94vh; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
     .modal-head { background: var(--bg-cream); border-bottom: 1px solid var(--border-light); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .modal-head h3 { font-size: 16.5px; color: var(--maroon); }
+    .modal-head h3 { font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--maroon); }
     .close-btn { background: none; border: none; font-size: 24px; color: var(--ink-muted); cursor: pointer; }
     .modal-body { padding: 14px 15px; overflow-y: auto; }
 
@@ -1401,11 +1435,12 @@
           </form>
         </div>
 
-        <!-- Step 2: 3-Second Calculation Loader -->
+        <!-- Step 2: 3-Second Calculation Loader (Locked Viewport — Zero Jump!) -->
         <div class="meter-loader" id="meterLoaderView">
           <div class="chakra-spin">☸️</div>
           <div class="loader-step" id="loaderStepText">1/3 • आपकी 3×3 वैदिक अंक-कुंडली बन रही है...</div>
           <p style="font-size:13.5px; color:var(--ink-muted); margin-top:6px;">कृपया 3 सेकंड रुकें — व्यक्तिगत ज्योतिष व वर्षांक विश्लेषण चल रहा है...</p>
+          <div class="loader-bar-wrap"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
         </div>
 
         <!-- Step 3: Result Report -->
@@ -1606,7 +1641,7 @@
     </div>
   </section>
 
-  <!-- 5. Clean Product Proof Section (NO "दक्षिणा" wording!) -->
+  <!-- 5. Clean Product Proof Section -->
   <section class="band cream reveal-item" id="productProof">
     <div class="container">
       <h2 class="band-title">साधारण पत्थर नहीं — <span>आपके नाम के संकल्प से महा-हवन में जागृत</span> पाइराइट</h2>
@@ -1710,7 +1745,7 @@
   <!-- 8. Footer -->
   <footer>
     <div class="container">
-      <h3 style="color:var(--maroon); font-family:'Rozha One', serif; font-size:21px;">🔱 PYRITE URJA™</h3>
+      <h3 style="color:var(--maroon); font-family:var(--font-head); font-weight:800; font-size:21px;">🔱 PYRITE URJA™</h3>
       <p style="margin-top:4px; color:var(--ink-dark); font-weight:700;">📞 सहायता एवं WhatsApp हेल्पलाइन: +91 8796271994</p>
       <div class="footer-links">
         <button type="button" onclick="openPolicyModal('privacy')">Privacy Policy</button>
@@ -1862,7 +1897,7 @@
 
         <div class="success-screen" id="orderSuccessScreen">
           <div style="font-size:48px;">🎉</div>
-          <h3 style="color:var(--maroon); font-size:21px;">आपका ऑर्डर सफलतापूर्वक दर्ज हो गया!</h3>
+          <h3 style="color:var(--maroon); font-family:var(--font-head); font-weight:700; font-size:21px;">आपका ऑर्डर सफलतापूर्वक दर्ज हो गया!</h3>
           <p style="font-size:14.5px; color:var(--ink-body); margin:8px 0 12px;">
             ऑर्डर नंबर: <strong id="finalOrderId">PU-1234</strong>। आपके नाम की पर्ची आगामी महा-हवन संकल्प बैच में जोड़ ली गई है।
           </p>
@@ -2235,6 +2270,16 @@
       document.querySelectorAll('.reveal-item').forEach(el => obs.observe(el));
     })();
 
+    /* Smooth Scroll Helper (Prevents Page Jump!) */
+    function scrollToMeterTop(smooth) {
+      const sec = document.getElementById('bhagyaMeterSection');
+      if (!sec) return;
+      const headerEl = document.querySelector('header');
+      const offset = (headerEl ? headerEl.offsetHeight : 56) + 8;
+      const targetY = Math.max(0, sec.getBoundingClientRect().top + window.scrollY - offset);
+      window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+    }
+
     /* Live Idle Meter Reaction */
     function reactIdleMeter() {
       const status = document.getElementById('meterStatusText');
@@ -2270,17 +2315,14 @@
     }
 
     /*************************************************************************
-     * ☸️ HIGH-PERMUTATION VEDIC + VASTU ENGINE (43,200+ REMEDY COMBINATIONS!)
-     *    - 9 ग्रह × 5 अलग उपाय = 45 व्यक्तिगत उपाय
-     *    - 12 समस्याएं × 4 अलग उपाय = 48 समस्या-विशेष उपाय
-     *    - 5 दिशाएं × 4 अलग टिप्स = 20 मुख्य द्वार नियम
-     *    - स्मार्ट खाली-अंक चुनाव (अब हर बार अंक 6 नहीं आएगा!)
-     *    - एंटी-रिपीट फ़िल्टर (जूते/घड़ी/नल/पौधे/दीपक दोबारा नहीं टकराएंगे)
+     * ☸️ HIGH-PERMUTATION VEDIC + VASTU ENGINE (43,200+ COMBINATIONS)
+     *    + 3-TIER TENSION NAME-CHECK (ZERO "शुभ योग", ZERO REPEAT CLASH)
      *************************************************************************/
     const PLANET_MAP = {
       1: {
         planet: "सूर्य देव", luckyNums: "1, 3, 9", luckyColor: "केसरिया व सुनहरा", luckyDay: "रविवार",
-        mitra: [1, 2, 3, 9], sam: [5],
+        mitra: [1, 2, 3, 9], sam: [5, 6, 7],
+        namankWeakness: "नामांक 1 में नेतृत्व व सम्मान की प्रबल क्षमता है, पर हल्का अवरोध भी मेहनत का श्रेय दूसरों की तरफ मोड़ देता है।",
         touchPool: ["थोड़ा सा गुड़ व तांबे का स्पर्श कराकर", "तांबे के पात्र का हल्का स्पर्श व साफ जल छिड़ककर"],
         mantra: "ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः",
         missingNote: "अंक 1 कम होने से मेहनत का पूरा श्रेय नहीं मिलता और आगे बढ़ने के अवसर देर से हाथ लगते हैं।",
@@ -2294,7 +2336,8 @@
       },
       2: {
         planet: "चंद्र देव", luckyNums: "2, 1, 5", luckyColor: "सफेद व हल्का क्रीम", luckyDay: "सोमवार",
-        mitra: [1, 2, 3, 5], sam: [6, 7],
+        mitra: [1, 2, 3, 5], sam: [6, 7, 9],
+        namankWeakness: "नामांक 2 में संवेदनशीलता अधिक होती है, जिससे दबाव बढ़ते ही मन में अनिश्चितता और फैसले टालने की प्रवृत्ति बढ़ती है।",
         touchPool: ["चांदी या सफेद अक्षत का स्पर्श कराकर", "कच्चे दूध से हल्का छींटा व साफ कपड़े से पोंछकर"],
         mantra: "ॐ श्रां श्रीं श्रौं सः चंद्राय नमः",
         missingNote: "अंक 2 कम होने से घर के माहौल में मानसिक बेचैनी, असमंजस और ऊर्जा अस्थिरता बढ़ती है।",
@@ -2309,6 +2352,7 @@
       3: {
         planet: "बृहस्पति देव", luckyNums: "3, 1, 9", luckyColor: "पीला व हल्दी रंग", luckyDay: "गुरुवार",
         mitra: [1, 2, 3, 9], sam: [4, 7, 8],
+        namankWeakness: "नामांक 3 ज्ञान व विस्तार से जुड़ा है, पर ऊर्जा रुकते ही तरक्की, बचत और शुभ अवसरों की गति धीमी पड़ जाती है।",
         touchPool: ["चुटकी भर हल्दी या केसर का टीका लगाकर", "पीले चंदन व अक्षत का स्पर्श कराकर"],
         mantra: "ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः",
         missingNote: "अंक 3 कम होने से उन्नति, सही मार्गदर्शन और शादी या शुभ कामों में बार-बार अड़चन आती है।",
@@ -2322,7 +2366,8 @@
       },
       4: {
         planet: "राहु देव", luckyNums: "4, 5, 6", luckyColor: "हल्का नीला व स्लेटी", luckyDay: "शनिवार",
-        mitra: [5, 6, 8], sam: [3, 7],
+        mitra: [4, 5, 6, 8], sam: [3, 7, 9],
+        namankWeakness: "नामांक 4 में मेहनत बहुत होती है, लेकिन ज़रा-सा असंतुलन बनते काम के आखिरी मोड़ पर अचानक अड़चन खड़ी कर देता है।",
         touchPool: ["साफ जल के छींटे देकर लाल आसन सहित", "गंगाजल अथवा स्वच्छ जल से शुद्ध करके"],
         mantra: "ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः",
         missingNote: "अंक 4 कम होने से जीवन व पैसों में स्थिरता कम रहती है और काम आखिरी समय पर अटकते हैं।",
@@ -2336,7 +2381,8 @@
       },
       5: {
         planet: "बुध देव", luckyNums: "5, 1, 6", luckyColor: "हरा व हल्का फिरोज़ी", luckyDay: "बुधवार",
-        mitra: [1, 4, 5, 6], sam: [3, 7, 8, 9],
+        mitra: [1, 4, 5, 6], sam: [7, 8, 9],
+        namankWeakness: "नामांक 5 व्यापार व धन-प्रवाह का अंक है; ऊर्जा खिंचाव होने पर हाथ आया मौका और पैसों की रफ्तार रुकने लगती है।",
         touchPool: ["हरे साबुत मूंग के 7 दाने स्पर्श कराकर", "तुलसी के एक पत्ते का हल्का स्पर्श कराकर"],
         mantra: "ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः",
         missingNote: "अंक 5 कम होने से व्यापारिक निर्णय, फोकस और पैसों के प्रवाह में बार-बार रुकावट दिखती है।",
@@ -2350,7 +2396,8 @@
       },
       6: {
         planet: "शुक्र देव", luckyNums: "6, 4, 5", luckyColor: "सफेद व हल्का गुलाबी", luckyDay: "शुक्रवार",
-        mitra: [4, 5, 6, 8], sam: [7, 9],
+        mitra: [4, 5, 6, 8], sam: [2, 7, 9],
+        namankWeakness: "नामांक 6 सुख-सुविधा व आर्थिक आकर्षण से जुड़ा है, पर दबाव बढ़ने पर अनावश्यक खर्च और धन-रिसाव तेज़ हो जाता है।",
         touchPool: ["सफेद अक्षत व हल्का इत्र अथवा चंदन स्पर्श कराकर", "साफ सफेद कपड़े पर हल्की खुशबू लगाकर"],
         mantra: "ॐ द्रां द्रीं द्रौं सः शुक्राय नमः",
         missingNote: "अंक 6 कम होने से पैसा हाथ में नहीं रुकता, सुख-सुविधा घटती है और परिवार से सहयोग देर से मिलता है।",
@@ -2364,7 +2411,8 @@
       },
       7: {
         planet: "केतु देव", luckyNums: "7, 2, 5", luckyColor: "हल्का भूरा व क्रीम", luckyDay: "मंगलवार या शनिवार",
-        mitra: [2, 5, 6], sam: [3, 4, 7, 8],
+        mitra: [2, 5, 6, 7], sam: [1, 3, 4],
+        namankWeakness: "नामांक 7 गहरी सोच का अंक है; ऊर्जा असंतुलित होते ही गुप्त विरोध, मानसिक उलझन और अनजानी थकान घेरने लगती है।",
         touchPool: ["काले-सफेद तिल के कुछ दाने पास रखकर", "हल्का केसर व साफ अक्षत स्पर्श कराकर"],
         mantra: "ॐ स्रां स्रीं स्रौं सः केतवे नमः",
         missingNote: "अंक 7 कम होने से अनजानी बेचैनी, गुप्त विरोध और बार-बार उत्साह टूटने की स्थिति बनती है।",
@@ -2378,7 +2426,8 @@
       },
       8: {
         planet: "शनि देव", luckyNums: "8, 4, 6", luckyColor: "गहरा नीला व स्लेटी", luckyDay: "शनिवार",
-        mitra: [4, 5, 6], sam: [3, 7, 8],
+        mitra: [4, 5, 6, 8], sam: [3, 7],
+        namankWeakness: "नामांक 8 बड़े कर्मफल व संपत्ति का अंक है, लेकिन असंतुलन रहने पर हर ज़रूरी काम लंबी देरी के बाद पूरा होता है।",
         touchPool: ["साफ रूमाल से पोंछकर लोहे की सीमा से दूर", "सरसों की कुछ बूंदों से दूर शुद्ध लाल आसन पर"],
         mantra: "ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः",
         missingNote: "अंक 8 कम होने से बचत नहीं बनती, प्रॉपर्टी व बड़े काम लंबी देरी के बाद पूरे होते हैं।",
@@ -2392,7 +2441,8 @@
       },
       9: {
         planet: "मंगल देव", luckyNums: "9, 1, 3", luckyColor: "लाल व भगवा", luckyDay: "मंगलवार",
-        mitra: [1, 2, 3, 9], sam: [6],
+        mitra: [1, 2, 3, 9], sam: [5, 6, 7],
+        namankWeakness: "नामांक 9 साहस व तेज़ ऊर्जा का अंक है; दिशा भटकने पर तनाव, जल्दबाज़ी और काम अधूरे छूटने की आशंका बढ़ जाती है।",
         touchPool: ["लाल फूल व थोड़ी सी सौंफ स्पर्श कराकर", "लाल चंदन का हल्का तिलक लगाकर"],
         mantra: "ॐ क्रां क्रीं क्रौं सः भौमाय नमः",
         missingNote: "अंक 9 कम होने से ऊर्जा जल्दी थकती है, मनोबल टूटता है और कार्य अधूरे रह जाते हैं।",
@@ -2727,6 +2777,31 @@
     let currentOrderData = {};
     let isPincodeValid = false;
 
+    /* 📊 Save Meter Check Leads to Separate 'MeterLeads' Sheet Tab (Duplicate Guarded) */
+    function sendMeterLeadToSheet(rep) {
+      const dedupeKey = 'pu_meter_' + [rep.name.toLowerCase(), rep.dobLabel, rep.problemShort, rep.dirObj.name].join('|');
+      if (sessionStorage.getItem(dedupeKey)) return;
+      sessionStorage.setItem(dedupeKey, '1');
+
+      const leadPayload = {
+        type: 'METER_CHECK',
+        date: new Date().toLocaleString('en-IN'),
+        name: rep.name,
+        dob: rep.dobLabel,
+        mulank: rep.mulank,
+        bhagyank: rep.bhagyank,
+        namank: rep.nameNum,
+        doorDirection: rep.dirObj.name,
+        experience: rep.expVal,
+        problem: rep.problemShort,
+        score: rep.score + '%',
+        missingDigits: rep.hasRealMissing ? rep.missingArr.join(', ') : 'None',
+        eventId: ACTIVE_EVENT.id,
+        parchiCode: rep.parchiCode
+      };
+      sendToGoogleSheet(leadPayload);
+    }
+
     function runBhagyaMeter(e) {
       e.preventDefault();
       const name = sanitizeText(document.getElementById('mName').value);
@@ -2785,7 +2860,6 @@
         }
       }
 
-      // TRUE Lo-Shu Missing Digits (1..9 neutral order — NO hardcoded "6-first" trap!)
       const missingArr = [];
       for (let d = 1; d <= 9; d++) {
         if (digitCounts[d] === 0) missingArr.push(d);
@@ -2798,8 +2872,6 @@
 
       const seed = `${name.toLowerCase()}|${dobLabel}|${probIdx}|${dirKey}`;
 
-      // Smart Focus Missing Digit: chooses a REAL missing digit from the user's DOB
-      // aligned to their selected problem + deterministic name/DOB hash!
       let primaryMissing = bhagyank;
       let hasRealMissing = missingArr.length > 0;
       if (hasRealMissing) {
@@ -2808,43 +2880,42 @@
         primaryMissing = targetPool[getHashOffset(seed + '|miss', targetPool.length)];
       }
 
-      // Massive Permutation Remedy Picking (Zero Repetition Across Users/Problems!)
       const missingPlanetObj = PLANET_MAP[primaryMissing];
       const chosenUpay1 = pickDistinctItem(missingPlanetObj.upayPool, seed + '|u1', []);
       const chosenUpay2 = pickDistinctItem(probObj.upayPool, seed + '|u2', [chosenUpay1]);
       const chosenDoorTip = pickDistinctItem(dirObj.tips, seed + '|door', [chosenUpay1, chosenUpay2]);
       const chosenTouchItem = pObj.touchPool[getHashOffset(seed + '|touch', pObj.touchPool.length)];
 
-      // Name vs DOB Clash Check
+      // 3-Tier Tension Name-Check (ZERO "शुभ योग" — Always Unique Namank Insight + Controlled Urgency)
       let nameMatchType, nameMatchBadge, nameMatchTitle, nameMatchDesc;
       if (pObj.mitra.includes(nameNum)) {
-        nameMatchType = 'good';
-        nameMatchBadge = `नामांक ${nameNum} — ${npObj.planet} • मित्र योग`;
-        nameMatchTitle = `आपका नाम आपकी जन्मतिथि का सहयोगी है`;
-        nameMatchDesc = `आपके नाम की ध्वनि और मूलांक ${mulank} में तालमेल है — इसलिए मुख्य अवरोध नाम से नहीं बल्कि खाली अंक ${primaryMissing} व वर्तमान समस्या भाव से आ रहा है।`;
+        nameMatchType = 'suppressed';
+        nameMatchBadge = `नामांक ${nameNum} — ${npObj.planet} • दबी हुई ऊर्जा योग`;
+        nameMatchTitle = `नाम में क्षमता है, पर ऊर्जा दब रही है`;
+        nameMatchDesc = `${npObj.namankWeakness} आपकी कुंडली के खाली अंक ${primaryMissing} और बाहरी प्रभाव के कारण यह शक्ति पूरी तरह उभर नहीं पा रही — इसीलिए मेहनत के बाद भी परिणाम आधे-अधूरे रह जाते हैं।`;
       } else if (pObj.sam.includes(nameNum)) {
-        nameMatchType = 'mid';
-        nameMatchBadge = `नामांक ${nameNum} — ${npObj.planet} • सम योग`;
-        nameMatchTitle = `नाम और जन्मतिथि में साधारण खिंचाव`;
-        nameMatchDesc = `आपकी स्पेलिंग से मिलने वाली ऊर्जा मध्यम है, इसलिए काम धीमे चलते हैं और अंतिम समय पर अतिरिक्त मेहनत करनी पड़ती है।`;
+        nameMatchType = 'drag';
+        nameMatchBadge = `नामांक ${nameNum} — ${npObj.planet} • धीमी गति व खिंचाव योग`;
+        nameMatchTitle = `नाम और जन्मतिथि के बीच ऊर्जा का खिंचाव`;
+        nameMatchDesc = `${npObj.namankWeakness} मूलांक ${mulank} और नामांक ${nameNum} के बीच इस खिंचाव से काम शुरू तो हो जाते हैं, पर अंतिम चरण में अटकने या लंबा खिंचने का डर बना रहता है।`;
       } else {
         nameMatchType = 'clash';
-        nameMatchBadge = `नामांक ${nameNum} — ${npObj.planet} • टकराव योग ⚠️`;
-        nameMatchTitle = `आपका नाम ही जन्मतिथि से टकरा रहा है!`;
-        nameMatchDesc = `Chaldean अंकशास्त्र के अनुसार मूलांक ${mulank} यानी ${pObj.planet} और नामांक ${nameNum} यानी ${npObj.planet} में विरोध है — इसी कारण मेहनत पूरी करने पर भी श्रेय व परिणाम अटक जाते हैं।`;
+        nameMatchBadge = `नामांक ${nameNum} — ${npObj.planet} • ऊर्जा-अंतर योग ⚠️`;
+        nameMatchTitle = `नाम और जन्मतिथि की दिशा विपरीत चल रही है`;
+        nameMatchDesc = `${npObj.namankWeakness} नाम बदलने की ज़रूरत नहीं, पर मूलांक ${mulank} व नामांक ${nameNum} के इस अंतर से मेहनत का श्रेय, बचत या सही फल हाथ से फिसलने की आशंका बनी रहती है।`;
       }
 
       const clashPoints = (pObj.mitra.includes(bhagyank) ? 0 : (pObj.sam.includes(bhagyank) ? 1 : 2)) + (nameMatchType === 'clash' ? 1 : 0);
       let score, severityPill;
       if (clashPoints === 0) {
-        score = 56 + getHashOffset(seed + '|sc', 9);
+        score = 58 + getHashOffset(seed + '|sc', 8);
         severityPill = "⚠️ छिपी हुई ऊर्जा रुकावट — धीरे-धीरे तरक्की रोक रही है";
       } else if (clashPoints === 1) {
-        score = 67 + getHashOffset(seed + '|sc', 10);
+        score = 68 + getHashOffset(seed + '|sc', 9);
         severityPill = "🟠 उच्च ग्रह असंतुलन एवं वास्तु बाधा — शीघ्र निवारण आवश्यक";
       } else {
         score = 78 + getHashOffset(seed + '|sc', 11);
-        severityPill = "🚨 अति-उच्च ग्रह-विरोध एवं नाम टकराव — तत्काल समाधान आवश्यक";
+        severityPill = "🚨 अति-उच्च ग्रह-विरोध एवं ऊर्जा अवरोध — तत्काल समाधान आवश्यक";
       }
 
       const parchiCode = "#PU-" + (300 + getHashOffset(seed + '|pc', 680));
@@ -2857,22 +2928,39 @@
         planet: pObj.planet, problemShort: probObj.short, place: probObj.place
       };
 
+      // Log Meter Check Lead silently to 'MeterLeads' Sheet Tab
+      sendMeterLeadToSheet(activeMeterReport);
+
+      // Show Locked-Height Loader & Keep Viewport Smoothly Anchored (ZERO Jump!)
       document.getElementById('meterLiveHeader').style.display = 'none';
       document.getElementById('meterInputView').style.display = 'none';
       document.getElementById('meterResultView').style.display = 'none';
-      document.getElementById('meterLoaderView').style.display = 'block';
+      const loaderEl = document.getElementById('meterLoaderView');
+      const barFill = document.getElementById('loaderBarFill');
+      loaderEl.style.display = 'flex';
+      barFill.style.width = '18%';
+      requestAnimationFrame(() => scrollToMeterTop(true));
 
       const stepEl = document.getElementById('loaderStepText');
       stepEl.textContent = "1/3 • आपकी 3×3 वैदिक अंक-कुंडली बन रही है...";
-      setTimeout(() => { stepEl.textContent = `2/3 • Chaldean नाम-मिलान और ${baseYr}→${focusYr} वर्षांक निकाला जा रहा है...`; }, 950);
-      setTimeout(() => { stepEl.textContent = "3/3 • आपके व्यक्तिगत उपाय व संकल्प पर्ची तैयार हो रही है..."; }, 1900);
+      setTimeout(() => {
+        stepEl.textContent = `2/3 • Chaldean नाम-मिलान और ${baseYr}→${focusYr} वर्षांक निकाला जा रहा है...`;
+        barFill.style.width = '62%';
+      }, 900);
+      setTimeout(() => {
+        stepEl.textContent = "3/3 • आपके व्यक्तिगत उपाय व संकल्प पर्ची तैयार हो रही है...";
+        barFill.style.width = '96%';
+      }, 1850);
 
       setTimeout(() => {
-        document.getElementById('meterLoaderView').style.display = 'none';
+        loaderEl.style.display = 'none';
+        barFill.style.width = '0%';
         renderResultReport(activeMeterReport);
         document.getElementById('meterResultView').style.display = 'block';
-        document.getElementById('meterResultView').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        animateResultGauge(score);
+        requestAnimationFrame(() => {
+          scrollToMeterTop(false);
+          animateResultGauge(score);
+        });
         startParchiTimer();
         playResultHawanVideo();
 
@@ -2916,14 +3004,13 @@
         return `<div class="loshu-cell"><span>${String(d).repeat(Math.min(cnt, 3))}${cnt > 3 ? '+' : ''}</span><small>सक्रिय</small></div>`;
       }).join('');
 
-      // Chaldean Name Check
+      // 3-Tier Chaldean Name Check
       const nb = document.getElementById('resNameNumBadge');
       nb.className = `chaldean-badge ${rep.nameMatchType}`;
       nb.textContent = rep.nameMatchBadge;
       document.getElementById('resNameMatchTitle').textContent = rep.nameMatchTitle;
       document.getElementById('resNameMatchDesc').textContent = rep.nameMatchDesc;
 
-      // Missing Explanation (shows real focus missing digit first!)
       const otherMissing = rep.missingArr.filter(d => d !== rep.primaryMissing).slice(0, 2);
       const missStr = rep.hasRealMissing
         ? (otherMissing.length ? `${rep.primaryMissing}, ${otherMissing.join(', ')}` : `${rep.primaryMissing}`)
@@ -3012,7 +3099,7 @@
       const numEl = document.getElementById('resScoreNum');
       const start = performance.now();
       function step(now) {
-        const p = Math.min(1, (now - start) / 1100);
+        const p = Math.min(1, (now - start) / 1150);
         const eased = 1 - Math.pow(1 - p, 3);
         const cur = Math.round(eased * targetPct);
         needle.setAttribute('transform', `rotate(${((cur / 100) * 180 - 90).toFixed(1)} 150 145)`);
@@ -3080,7 +3167,7 @@
       document.getElementById('meterResultView').style.display = 'none';
       document.getElementById('meterLiveHeader').style.display = 'block';
       document.getElementById('meterInputView').style.display = 'block';
-      document.getElementById('bhagyaMeterSection').scrollIntoView({ behavior: 'smooth' });
+      requestAnimationFrame(() => scrollToMeterTop(true));
     }
     function jumpToProblem(idx) {
       document.getElementById('mProblem').value = String(idx);
@@ -3163,7 +3250,7 @@
     }
     function closePolicyModal() { document.getElementById('policyModal').classList.remove('open'); }
 
-    /* Checkout Modal */
+    /* Checkout Modal (UNCHANGED Order Structure & Flow) */
     function updateCheckoutUI() {
       const p = CONFIG.pricing[currentPack];
       document.getElementById('upiPriceLabel').textContent = `₹${p.upi}`;
@@ -3241,6 +3328,7 @@
         : ` | बैच: ${ACTIVE_EVENT.id}`;
 
       currentOrderData = {
+        type: 'ORDER',
         orderId, date: new Date().toLocaleString('en-IN'), name, phone,
         address: `मकान/गली: ${house}, गाँव/कॉलोनी: ${village}, लैंडमार्क: ${landmark} [${packInfo.label}${sankalpInfo}]`,
         pincode, city,
